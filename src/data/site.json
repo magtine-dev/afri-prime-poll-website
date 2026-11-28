@@ -1,0 +1,12 @@
+{
+  "email": "info@afriprimepoll.com",
+  "phone": "+234 803 555 0147",
+  "address": "14 Adeola Odeku Street, Victoria Island, Lagos",
+  "hours": "Mon–Fri, 8:00–17:00 WAT",
+  "stats": [
+    { "n": "47", "label": "Countries covered", "icon": "globe" },
+    { "n": "2.3M+", "label": "Voices heard", "icon": "voice" },
+    { "n": "380+", "label": "Studies delivered", "icon": "doc" },
+    { "n": "1,200+", "label": "Field researchers", "icon": "people" }
+  ]
+}
