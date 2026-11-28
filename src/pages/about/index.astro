@@ -1,0 +1,43 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import Icon from '../../components/Icon.astro';
+import { SITE } from '../../lib/site';
+---
+<BaseLayout title="About us" description="Afri Prime Poll is an African research and insights company: polling, surveys, media research and data science.">
+  <PageHero title="We listen to Africa, so decisions can be better." intro="Afri Prime Poll is an African research and insights company. We run polls, surveys and media research for governments, NGOs, businesses, international organisations and the press." crumbs={[{ label: 'About' }]} />
+
+  <section class="section">
+    <div class="container split">
+      <div class="main prose">
+        <p><em>Sample text — replace with APP's own story.</em></p>
+        <h2>Why we exist</h2>
+        <p>Too many decisions about Africa are made without asking Africans. We started Afri Prime Poll to change that: to give decision-makers reliable, transparent evidence of what people across the continent think, need and do.</p>
+        <h2>How we work</h2>
+        <p>We combine rigorous survey science with deep local knowledge. Our field teams live in the communities they interview, our questionnaires are tested in the languages people speak, and every result we publish carries its method on the page.</p>
+        <h2>Who we work with</h2>
+        <p>Government ministries and agencies, development partners and NGOs, businesses entering or growing in African markets, broadcasters and publishers, and universities.</p>
+      </div>
+      <aside class="side" style="display: flex; flex-direction: column; gap: 16px">
+        <a class="box nav-box" href="/about/team/"><Icon name="people" /> <span><strong>Our team</strong><br /><span class="muted">The people behind the research</span></span></a>
+        <a class="box nav-box" href="/about/ethics/"><Icon name="shield" /> <span><strong>Ethics &amp; standards</strong><br /><span class="muted">Consent, privacy and independence</span></span></a>
+        <a class="box nav-box" href="/careers/"><Icon name="target" /> <span><strong>Careers</strong><br /><span class="muted">Join our research and field teams</span></span></a>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--dark">
+    <div class="container grid center" style="--min: 200px; gap: 32px">
+      {SITE.stats.map((s) => (
+        <div><div style="font-family: var(--serif); font-weight: 900; font-size: 2.6rem; line-height: 1.1">{s.n}</div><div style="color: #d6d5d1; margin-top: 6px">{s.label}</div></div>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .nav-box { display: flex; gap: 14px; align-items: flex-start; color: var(--ink); text-decoration: none; font-size: 0.92rem; line-height: 1.45; }
+  .nav-box :global(svg) { flex: none; color: var(--ochre-text); margin-top: 2px; }
+  .nav-box:hover { border-color: var(--ochre); color: var(--ink); }
+</style>

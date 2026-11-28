@@ -1,0 +1,17 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title="Commission a study" description="Tell us about your research question and we will propose a design, sample and timeline.">
+  <PageHero title="Commission a study" intro="Tell us the question you need answered. Within 3 working days we will come back with a proposed design, sample plan, timeline and budget." crumbs={[{ label: 'Contact', href: '/contact/' }, { label: 'Commission a study' }]} />
+  <section class="section"><div class="container narrow">
+    <ContactForm type="commission" submitLabel="Request a proposal" messageLabel="What do you need to find out?" selects={[
+      { name: 'area', label: 'Research area', options: [{ value: '', label: 'Choose an area' }, ...areas.map((a) => ({ value: a.id, label: a.data.title })), { value: 'not-sure', label: 'Not sure yet' }] },
+      { name: 'countries', label: 'Countries', options: [{ value: '', label: 'Choose' }, { value: 'single', label: 'Single country' }, { value: 'multi', label: 'Multi-country' }, { value: 'pan-african', label: 'Pan-African' }] },
+      { name: 'timeline', label: 'Timeline', options: [{ value: '', label: 'Choose a timeline' }, { value: 'under-1-month', label: 'Under 1 month' }, { value: '1-3-months', label: '1–3 months' }, { value: 'ongoing', label: 'Ongoing tracker' }] },
+    ]} />
+  </div></section>
+</BaseLayout>

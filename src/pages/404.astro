@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found">
+  <section class="section"><div class="container narrow center" style="padding-block: 48px">
+    <p class="mono muted">404</p>
+    <h1 class="h1" style="margin-top: 8px">We couldn't find that page</h1>
+    <p class="lead" style="margin-top: 16px">It may have moved. Try one of these instead.</p>
+    <div style="margin-top: 28px; display: flex; gap: 12px; justify-content: center; flex-wrap: wrap">
+      <a class="btn" href="/">Home</a><a class="btn btn--ghost" href="/insights/">Insights</a><a class="btn btn--ghost" href="/reports/">Reports</a>
+    </div>
+  </div></section>
+</BaseLayout>

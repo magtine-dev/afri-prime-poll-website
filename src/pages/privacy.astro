@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout title="Privacy policy">
+  <PageHero title="Privacy policy" crumbs={[{ label: 'Privacy policy' }]} />
+  <section class="section"><div class="container narrow prose">
+    <p><em>Placeholder — have this reviewed by a lawyer before launch.</em></p>
+    <h2>What we collect</h2>
+    <p>When you fill in a form on this site we collect the details you give us (such as your name, email and organisation) so we can respond.</p>
+    <h2>How we use it</h2>
+    <p>We use your details only to respond to your enquiry or send the newsletter you asked for. We do not sell your data.</p>
+    <h2>Your rights</h2>
+    <p>You can ask us to see, correct or delete your data at any time by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+  </div></section>
+</BaseLayout>

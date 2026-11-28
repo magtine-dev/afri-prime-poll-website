@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ContactForm from '../../components/ContactForm.astro';
+---
+<BaseLayout title="Partner with us" description="Research, media and academic partnerships with Afri Prime Poll.">
+  <PageHero title="Partner with us" intro="We work with universities, media houses and research organisations across the continent. Tell us what you have in mind." crumbs={[{ label: 'Contact', href: '/contact/' }, { label: 'Partner with us' }]} />
+  <section class="section"><div class="container narrow">
+    <ContactForm type="partner" submitLabel="Start a conversation" messageLabel="Tell us about the partnership" selects={[
+      { name: 'partnership', label: 'Partnership type', options: [{ value: '', label: 'Choose a type' }, { value: 'research', label: 'Research collaboration' }, { value: 'media', label: 'Media partnership' }, { value: 'academic', label: 'Academic partnership' }] },
+      { name: 'orgType', label: 'Organisation type', options: [{ value: '', label: 'Choose a type' }, { value: 'government', label: 'Government' }, { value: 'ngo', label: 'NGO / development partner' }, { value: 'business', label: 'Business' }, { value: 'media', label: 'Media' }, { value: 'university', label: 'University' }] },
+      { name: 'region', label: 'Region', options: [{ value: '', label: 'Choose a region' }, ...['North', 'West', 'Central', 'East', 'Southern'].map((r) => ({ value: r.toLowerCase(), label: `${r} Africa` }))] },
+    ]} />
+  </div></section>
+</BaseLayout>

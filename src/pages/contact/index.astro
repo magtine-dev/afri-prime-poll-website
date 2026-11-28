@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import ContactForm from '../../components/ContactForm.astro';
+import { SITE } from '../../lib/site';
+const ways = [
+  { title: 'Commission a study', text: 'Polls, surveys and media research designed around your question.', href: '/contact/commission/', icon: 'clipboard' },
+  { title: 'Access our data', text: 'Request datasets from our published studies.', href: '/contact/data-request/', icon: 'database' },
+  { title: 'Partner with us', text: 'Research, media and academic partnerships.', href: '/contact/partner/', icon: 'handshake' },
+];
+---
+<BaseLayout title="Contact" description="Get in touch with Afri Prime Poll.">
+  <PageHero title="Contact us" intro="Tell us what you need. We reply within 3 working days." crumbs={[{ label: 'Contact' }]} />
+  <section class="section">
+    <div class="container">
+      <div class="grid" style="--min: 280px">
+        {ways.map((w) => (
+          <a class="box way" href={w.href}>
+            <span class="way-icon"><Icon name={w.icon} /></span>
+            <span><strong>{w.title}</strong><br /><span class="muted">{w.text}</span></span>
+          </a>
+        ))}
+      </div>
+      <div class="split" style="margin-top: 56px">
+        <div class="main">
+          <h2 class="h2" style="font-size: 1.7rem; margin-bottom: 20px">General enquiries</h2>
+          <ContactForm type="general" />
+        </div>
+        <aside class="side">
+          <div class="box box--surface details">
+            <h2 class="h3">Our office</h2>
+            <p><Icon name="pin" size={18} /> {SITE.address}</p>
+            <p><Icon name="phone" size={18} /> <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+            <p><Icon name="mail" size={18} /> <a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+            <p><Icon name="clock" size={18} /> {SITE.hours}</p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .way { display: flex; gap: 14px; align-items: flex-start; color: var(--ink); text-decoration: none; font-size: 0.92rem; line-height: 1.45; }
+  .way:hover { border-color: var(--ochre); color: var(--ink); }
+  .way-icon { flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--ochre-text); }
+  .details { display: flex; flex-direction: column; gap: 14px; font-size: 0.92rem; }
+  .details p { display: flex; gap: 10px; align-items: flex-start; }
+  .details :global(svg) { flex: none; margin-top: 3px; color: var(--ochre-text); }
+</style>

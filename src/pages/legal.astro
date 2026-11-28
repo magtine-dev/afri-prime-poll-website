@@ -1,0 +1,13 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout title="Legal notice">
+  <PageHero title="Legal notice" crumbs={[{ label: 'Legal notice' }]} />
+  <section class="section"><div class="container narrow prose">
+    <p><em>Placeholder — add company registration details before launch.</em></p>
+    <p>{SITE.legalName}<br />{SITE.address}<br />Registration number: [to be added]</p>
+    <p>Content on this site may be quoted with attribution to {SITE.name}. Datasets are subject to the terms given when access is granted.</p>
+  </div></section>
+</BaseLayout>

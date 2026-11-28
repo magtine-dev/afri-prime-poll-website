@@ -1,0 +1,14 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { SITE } from '../lib/site';
+---
+<BaseLayout title="Careers" description="Work with Afri Prime Poll.">
+  <PageHero title="Careers" intro="We are always looking for researchers, field supervisors, enumerators and data scientists who care about getting the numbers right." crumbs={[{ label: 'About', href: '/about/' }, { label: 'Careers' }]} />
+  <section class="section"><div class="container narrow">
+    <div class="empty-state">
+      <p><strong>No open roles right now.</strong></p>
+      <p style="margin-top: 8px">Send your CV to <a href={`mailto:${SITE.email}?subject=Careers`}>{SITE.email}</a> and we will keep it on file for upcoming fieldwork.</p>
+    </div>
+  </div></section>
+</BaseLayout>

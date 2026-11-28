@@ -1,0 +1,31 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+
+const people = (await getCollection('team')).sort((a, b) => a.data.order - b.data.order);
+const rendered = await Promise.all(people.map(async (p) => ({ p, Content: (await render(p)).Content })));
+const initials = (n: string) => n.split(/\s+/).map((s) => s[0]).slice(0, 2).join('');
+const colors = ['var(--ochre)', 'var(--growth)', 'var(--pulse)'];
+---
+<BaseLayout title="Our team" description="The people behind Afri Prime Poll's research.">
+  <PageHero title="Our team" intro="Researchers, field managers and data scientists working across the continent." crumbs={[{ label: 'About', href: '/about/' }, { label: 'Team' }]} />
+  <section class="section">
+    <div class="container grid" style="--min: 260px">
+      {rendered.map(({ p, Content }, i) => (
+        <article class="box person">
+          {p.data.photo ? <img src={p.data.photo} alt="" class="ph" /> : <span class="ph ph--initials" aria-hidden="true" style={`background: ${colors[i % 3]}`}>{initials(p.data.name)}</span>}
+          <h2 class="h3" style="margin-top: 16px">{p.data.name} {p.data.sample && <span class="badge-sample">Sample</span>}</h2>
+          <p class="kicker" style="margin-top: 4px">{p.data.role}</p>
+          <div class="muted bio"><Content /></div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .ph { width: 88px; height: 88px; border-radius: 50%; object-fit: cover; }
+  .ph--initials { display: flex; align-items: center; justify-content: center; font: 700 1.6rem var(--serif); color: var(--ink); }
+  .bio { margin-top: 10px; font-size: 0.9rem; }
+  .bio :global(p + p) { margin-top: 8px; }
+</style>
