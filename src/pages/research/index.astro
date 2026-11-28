@@ -1,0 +1,42 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const insights = await getCollection('insights');
+const reports = await getCollection('reports');
+const count = (id: string) => insights.filter((i) => i.data.researchArea.id === id).length + reports.filter((r) => r.data.researchArea.id === id).length;
+---
+<BaseLayout title="Research areas" description="Five research practices: public opinion polling, media and audience research, social and market surveys, data science, and rapid-response polling.">
+  <PageHero title="Our research areas" intro="Five practices, one standard: every number we publish comes with its sample, its method and its margin of error." crumbs={[{ label: 'Research' }]} />
+  <section class="section">
+    <div class="container list">
+      {areas.map((a, i) => (
+        <article class:list={['row', i % 2 === 1 && 'flip']}>
+          <div class="media"><img src={a.data.image} alt={a.data.imageAlt} loading="lazy" /></div>
+          <div class="copy">
+            <span class="icon"><Icon name={a.data.icon} /></span>
+            <h2 class="h2" style="font-size: clamp(1.5rem, 2.6vw, 2rem)"><a href={`/research/${a.id}/`} style="color: inherit; text-decoration: none">{a.data.title}</a></h2>
+            <p class="muted">{a.data.summary}</p>
+            <ul class="tags">{a.data.methods.map((m) => <li class="tag">{m}</li>)}</ul>
+            <p class="card-meta">{count(a.id)} publications</p>
+            <a class="link-arrow" href={`/research/${a.id}/`}>Explore {a.data.title.toLowerCase()}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .list { display: flex; flex-direction: column; gap: 48px; }
+  .row { display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: center; }
+  .row.flip { flex-direction: row-reverse; }
+  .media { flex: 1 1 380px; aspect-ratio: 16/10; border-radius: var(--radius); overflow: hidden; background: #e7e1d3; }
+  .media img { width: 100%; height: 100%; object-fit: cover; }
+  .copy { flex: 1 1 420px; display: flex; flex-direction: column; gap: 14px; align-items: flex-start; }
+  .icon { width: 44px; height: 44px; border-radius: 8px; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--ochre-text); }
+</style>

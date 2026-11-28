@@ -1,0 +1,83 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cards from '../../components/Cards.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { byDateDesc } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const areas = await getCollection('researchAreas');
+  return areas.map((area) => ({ params: { slug: area.id }, props: { area } }));
+}
+const { area } = Astro.props;
+const { Content } = await render(area);
+const insights = (await getCollection('insights')).filter((i) => i.data.researchArea.id === area.id).sort(byDateDesc);
+const reports = (await getCollection('reports')).filter((r) => r.data.researchArea.id === area.id).sort(byDateDesc);
+const datasets = (await getCollection('datasets')).filter((d) => d.data.researchArea.id === area.id);
+const others = (await getCollection('researchAreas')).filter((a) => a.id !== area.id).sort((a, b) => a.data.order - b.data.order);
+---
+<BaseLayout title={area.data.title} description={area.data.summary} image={area.data.image}>
+  <PageHero title={area.data.title} intro={area.data.summary} image={area.data.image} imageAlt={area.data.imageAlt} kicker="Research area" crumbs={[{ label: 'Research', href: '/research/' }, { label: area.data.title }]}>
+    <a class="btn" href={`/contact/commission/?area=${area.id}`} style="margin-top: 28px">Commission a study</a>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split">
+      <div class="main prose"><Content /></div>
+      <aside class="side" style="display: flex; flex-direction: column; gap: 20px">
+        {area.data.methods.length > 0 && (
+          <div class="box">
+            <h2 class="h3" style="margin-bottom: 12px">How we do it</h2>
+            <ul class="check">{area.data.methods.map((m) => <li>{m}</li>)}</ul>
+          </div>
+        )}
+        {area.data.deliverables.length > 0 && (
+          <div class="box box--surface">
+            <h2 class="h3" style="margin-bottom: 12px">What you get</h2>
+            <ul class="check">{area.data.deliverables.map((m) => <li>{m}</li>)}</ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {insights.length > 0 && (
+    <section class="section section--surface" aria-labelledby="ins-h">
+      <div class="container">
+        <div class="head-row"><h2 id="ins-h" class="h2">Insights</h2><a class="link-arrow" href={`/insights/?area=${area.id}`}>All {area.data.title.toLowerCase()} insights</a></div>
+        <div class="grid" style="margin-top: 32px">{insights.slice(0, 3).map((e) => <Cards kind="insight" entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+  {reports.length > 0 && (
+    <section class="section" aria-labelledby="rep-h">
+      <div class="container">
+        <div class="head-row"><h2 id="rep-h" class="h2">Reports</h2><a class="link-arrow" href={`/reports/?area=${area.id}`}>All reports</a></div>
+        <div class="grid" style="--min: 380px; margin-top: 32px">{reports.slice(0, 2).map((e) => <Cards kind="report" entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+  {datasets.length > 0 && (
+    <section class="section section--surface" aria-labelledby="data-h">
+      <div class="container">
+        <div class="head-row"><h2 id="data-h" class="h2">Data</h2><a class="link-arrow" href="/data/">All datasets</a></div>
+        <div class="grid" style="margin-top: 32px">{datasets.map((e) => <Cards kind="dataset" entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="other-h">
+    <div class="container">
+      <h2 id="other-h" class="h3">Other research areas</h2>
+      <ul class="tags" style="margin-top: 14px">{others.map((o) => <li><a class="tag" href={`/research/${o.id}/`}>{o.data.title}</a></li>)}</ul>
+    </div>
+  </section>
+  <CtaBand />
+</BaseLayout>
+<style>
+  .head-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
+  .check { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; font-size: 0.92rem; }
+  .check li { padding-left: 22px; position: relative; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 0.55em; width: 10px; height: 10px; border-radius: 50%; background: var(--ochre); }
+</style>

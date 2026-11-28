@@ -1,0 +1,246 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Icon from '../components/Icon.astro';
+import Cards from '../components/Cards.astro';
+import Newsletter from '../components/Newsletter.astro';
+import { SITE } from '../lib/site';
+import { byDateDesc } from '../lib/utils';
+
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const areaTitle = Object.fromEntries(areas.map((a) => [a.id, a.data.title]));
+const insights = (await getCollection('insights')).sort(byDateDesc).slice(0, 3);
+const reports = (await getCollection('reports')).sort(byDateDesc).slice(0, 2);
+const accent = { ochre: 'var(--ochre)', growth: 'var(--growth)', pulse: 'var(--pulse)' };
+
+const studyTypes = [
+  { label: 'Poll', method: 'CAPI · CATI · online', turnaround: '4–6 weeks' },
+  { label: 'Survey', method: 'Household · consumer', turnaround: '8–12 weeks' },
+  { label: 'Media', method: 'Diaries · recall · panels', turnaround: '6–8 weeks' },
+  { label: 'Data', method: 'Weighting · MRP · models', turnaround: '3–5 weeks' },
+];
+const pillars = [
+  { title: 'Full transparency', text: 'Sample, method and margin of error published with every result.', icon: 'eye' },
+  { title: 'Representative samples', text: 'Probability sampling so a few thousand voices speak for a country.', icon: 'target' },
+  { title: 'Local field teams', text: 'Trained enumerators interviewing in the languages people speak.', icon: 'people' },
+  { title: 'Verified data', text: 'Back-checks, GPS and timestamp audits on every batch.', icon: 'shield' },
+];
+// Sample testimonials — replace with real client quotes (with their permission) before launch.
+const quotes = [
+  { initial: 'A', name: 'Dr. Amina Bello', role: 'Director of Planning, Federal Ministry (sample)', c: 'var(--ochre)', quote: 'Their household survey gave us figures we could stand behind in cabinet. The methodology note answered every question before it was asked.' },
+  { initial: 'K', name: 'Kwame Mensah', role: 'Programme Lead, West Africa NGO (sample)', c: 'var(--growth)', quote: 'Fieldwork across four countries, delivered on time and in the local languages. Our baseline has never been this clean.' },
+  { initial: 'F', name: 'Fatima Odhiambo', role: 'Head of Research, Nairobi media house (sample)', c: 'var(--pulse)', quote: 'The audience study changed how we schedule our morning programmes. Listenership is up and we know exactly why.' },
+];
+const ways = [
+  { title: 'Commission a study', text: 'Polls, surveys and media research designed around your question.', href: '/contact/commission/', icon: 'clipboard' },
+  { title: 'Access our data', text: 'Request datasets from our published studies.', href: '/contact/data-request/', icon: 'database' },
+  { title: 'Partner with us', text: 'Research, media and academic partnerships.', href: '/contact/partner/', icon: 'handshake' },
+];
+---
+<BaseLayout>
+  <section class="hero" aria-labelledby="hero-h">
+    <img src="/images/stock/hero.jpg" alt="" fetchpriority="high" />
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="pill-label"><span aria-hidden="true"></span>African research &amp; insights</span>
+        <h1 id="hero-h" class="display" style="margin-top: 20px">Listening to Africa. Understanding <span style="color: var(--ochre)">the Pulse.</span></h1>
+        <p class="hero-lead">Polls, surveys and media research across the continent, so governments, NGOs, businesses and the press can shape better decisions.</p>
+        <div class="hero-actions">
+          <a class="btn" href="/research/">Explore our research</a>
+          <a class="btn btn--light" href="/contact/commission/">Commission a study</a>
+        </div>
+        <a class="live" href="/insights/" data-live>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span><strong>Live fieldwork</strong><br /><span class="mono" style="color: var(--muted-on-dark)" data-live-text>Last response 3 min ago</span></span>
+        </a>
+      </div>
+      <div class="quote-card">
+        <h2 style="font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.25">Every decision deserves good data</h2>
+        <p class="muted" style="margin-top: 8px; font-size: 0.875rem">Pick a study type to see what we deliver.</p>
+        <div role="group" aria-label="Study type" class="types">
+          {studyTypes.map((t, i) => (
+            <button type="button" class:list={['type-btn', i === 0 && 'on']} aria-pressed={i === 0 ? 'true' : 'false'} data-method={t.method} data-turnaround={t.turnaround}>{t.label}</button>
+          ))}
+        </div>
+        <dl class="spec box--surface" style="margin-top: 16px; padding: 12px; border-radius: 6px">
+          <dt>Method</dt><dd data-method-out>{studyTypes[0].method}</dd>
+          <dt>Turnaround</dt><dd data-turn-out>{studyTypes[0].turnaround}</dd>
+        </dl>
+        <a class="btn" href="/contact/commission/" style="margin-top: 16px; width: 100%">Get a quote <span aria-hidden="true">→</span></a>
+        <p class="muted" style="margin-top: 12px; display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 0.75rem"><Icon name="lock" size={12} />Confidential by default</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="container ways" aria-label="How we can help">
+    {ways.map((w) => (
+      <a class="way" href={w.href}>
+        <span class="way-icon"><Icon name={w.icon} /></span>
+        <span><strong>{w.title}</strong><br /><span class="muted">{w.text}</span></span>
+        <span class="way-arrow" aria-hidden="true">→</span>
+      </a>
+    ))}
+  </section>
+
+  <section class="section" aria-labelledby="areas-h">
+    <div class="container">
+      <div class="center">
+        <h2 id="areas-h" class="h2">Our research areas</h2>
+        <div class="rule-accent"></div>
+        <p class="lead" style="margin-top: 14px">Five practices, one standard: every number we publish comes with its sample, its method and its margin of error.</p>
+      </div>
+      <div class="grid" style="--min: 210px; margin-top: 44px">
+        {areas.map((a) => (
+          <article class="card">
+            <div class="card-media" style="aspect-ratio: auto; height: 160px">
+              <img src={a.data.image} alt={a.data.imageAlt} loading="lazy" />
+              <span class="badge-icon" style={`background: ${accent[a.data.accent]}`}><Icon name={a.data.icon} size={18} /></span>
+            </div>
+            <div class="card-body" style="padding-top: 32px">
+              <h3 class="h3"><a class="card-link" href={`/research/${a.id}/`}>{a.data.title}</a></h3>
+              <p class="muted" style="font-size: 0.88rem; flex: 1">{a.data.summary}</p>
+              <span class="link-arrow" style="font-size: 0.88rem; color: var(--ochre-text)">Learn more</span>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="approach" aria-labelledby="approach-h">
+    <div class="approach-media"><img src="/images/stock/approach.jpg" alt="Community members seated under a canopy at an outdoor gathering" loading="lazy" /></div>
+    <div class="approach-copy">
+      <p class="kicker">Our approach</p>
+      <h2 id="approach-h" class="h2" style="margin-top: 10px">Rigorous methods,<br /><span class="accent-text">human listening</span></h2>
+      <p class="muted" style="margin-top: 16px; max-width: 54ch">We go to people where they live, ask in the languages they speak, and report what we heard with the method on the page.</p>
+      <div class="pillars">
+        {pillars.map((p) => (
+          <div class="pillar">
+            <span class="pillar-icon"><Icon name={p.icon} /></span>
+            <div><h3 style="font-size: 0.95rem">{p.title}</h3><p class="muted" style="margin-top: 4px; font-size: 0.85rem; line-height: 1.55">{p.text}</p></div>
+          </div>
+        ))}
+      </div>
+      <a class="btn" href="/methodology/" style="margin-top: 36px">Read our methodology</a>
+    </div>
+  </section>
+
+  <section class="section section--dark" aria-labelledby="stats-h">
+    <div class="container center">
+      <h2 id="stats-h" class="h2">Our reach in numbers</h2>
+      <div class="grid" style="--min: 200px; margin-top: 40px; gap: 32px">
+        {SITE.stats.map((s) => (
+          <div class="stat">
+            <span style="color: var(--ochre)"><Icon name={s.icon} size={34} stroke={1.8} /></span>
+            <div class="stat-n">{s.n}</div>
+            <div style="color: #d6d5d1">{s.label}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="insights-h">
+    <div class="container">
+      <div class="head-row">
+        <div><h2 id="insights-h" class="h2">Latest insights</h2><div class="rule-accent"></div></div>
+        <a class="link-arrow" href="/insights/">All insights</a>
+      </div>
+      <div class="grid" style="margin-top: 36px">
+        {insights.map((e) => <Cards kind="insight" entry={e} areaTitle={areaTitle[e.data.researchArea.id]} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--surface" aria-labelledby="reports-h">
+    <div class="container">
+      <div class="head-row">
+        <div><h2 id="reports-h" class="h2">Reports</h2><div class="rule-accent"></div></div>
+        <a class="link-arrow" href="/reports/">All reports</a>
+      </div>
+      <div class="grid" style="--min: 380px; margin-top: 36px">
+        {reports.map((e) => <Cards kind="report" entry={e} areaTitle={areaTitle[e.data.researchArea.id]} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="quotes-h">
+    <div class="container">
+      <div class="center">
+        <h2 id="quotes-h" class="h2">What our clients say</h2>
+        <div class="rule-accent"></div>
+      </div>
+      <div class="grid" style="margin-top: 40px">
+        {quotes.map((q) => (
+          <figure class="box quote">
+            <div aria-hidden="true" class="quote-mark">“</div>
+            <blockquote>{q.quote}</blockquote>
+            <figcaption>
+              <span class="avatar" aria-hidden="true" style={`background: ${q.c}`}>{q.initial}</span>
+              <span style="font-size: 0.85rem; line-height: 1.4"><strong>{q.name}</strong><br /><span class="muted">{q.role}</span></span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <Newsletter />
+</BaseLayout>
+
+<style>
+  .hero { position: relative; background: var(--ink-2); color: var(--paper); overflow: hidden; }
+  .hero > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 40%; }
+  .hero::before { content: ''; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, rgba(13,14,22,.92) 0%, rgba(13,14,22,.78) 45%, rgba(13,14,22,.35) 100%); }
+  .hero-inner { position: relative; z-index: 2; padding-block: clamp(56px, 7vw, 88px) 140px; display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; justify-content: space-between; }
+  .hero-copy { flex: 1 1 480px; min-width: 0; max-width: 620px; }
+  .pill-label { display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; background: rgba(250,249,246,.1); border-radius: 999px; font-size: 0.75rem; font-weight: 600; }
+  .pill-label span { width: 6px; height: 6px; border-radius: 50%; background: var(--ochre); }
+  .hero-lead { margin-top: 22px; max-width: 48ch; font-size: 1.1rem; color: #d6d5d1; }
+  .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
+  .live { margin-top: 36px; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--paper); text-decoration: none; font-size: 0.9rem; line-height: 1.4; }
+  .live strong { font-weight: 600; }
+  .quote-card { flex: 0 1 320px; min-width: 260px; background: var(--white); color: var(--ink); border-radius: 10px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
+  .types { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .type-btn { min-height: 44px; border-radius: 6px; font: 600 0.875rem var(--sans); background: var(--paper); border: 1px solid rgba(13,14,22,.2); color: var(--ink); cursor: pointer; }
+  .type-btn.on { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+  .ways { position: relative; z-index: 3; margin-top: -80px; display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
+  .way { display: flex; gap: 14px; align-items: center; background: var(--white); border-radius: 10px; padding: 22px; box-shadow: 0 16px 40px rgba(13,14,22,.12); color: var(--ink); text-decoration: none; font-size: 0.92rem; line-height: 1.45; border: 1px solid transparent; transition: border-color .15s; }
+  .way:hover { border-color: var(--ochre); color: var(--ink); }
+  .way-icon { flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--surface); display: flex; align-items: center; justify-content: center; color: var(--ochre-text); }
+  .way-arrow { margin-left: auto; color: var(--ochre-text); font-weight: 700; }
+  .badge-icon { position: absolute; left: 16px; bottom: -20px; width: 42px; height: 42px; border-radius: 50%; border: 3px solid var(--white); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .approach { display: flex; flex-wrap: wrap; background: var(--surface); }
+  .approach-media { flex: 1 1 460px; min-height: 460px; position: relative; background: #d9d1bf; }
+  .approach-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .approach-copy { flex: 1 1 520px; min-width: 0; padding: clamp(48px, 6vw, 80px) clamp(20px, 5vw, 72px); }
+  .pillars { margin-top: 32px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 26px 32px; }
+  .pillar { display: flex; gap: 14px; align-items: flex-start; }
+  .pillar-icon { flex: none; width: 44px; height: 44px; border-radius: 8px; background: var(--white); display: flex; align-items: center; justify-content: center; color: var(--ochre-text); }
+  .stat { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .stat-n { font-family: var(--serif); font-weight: 900; font-size: clamp(2rem, 3.6vw, 2.8rem); line-height: 1.1; }
+  .head-row { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; align-items: flex-end; }
+  .quote { display: flex; flex-direction: column; gap: 18px; margin: 0; }
+  .quote-mark { font-family: var(--serif); font-size: 2.6rem; line-height: .6; color: var(--ochre); height: 20px; }
+  .quote blockquote { margin: 0; font-size: 0.92rem; line-height: 1.6; color: #2a2c36; flex: 1; }
+  .quote figcaption { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; color: var(--ink); flex: none; }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.type-btn');
+  const methodOut = document.querySelector('[data-method-out]');
+  const turnOut = document.querySelector('[data-turn-out]');
+  buttons.forEach((b) => b.addEventListener('click', () => {
+    buttons.forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
+    b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
+    if (methodOut) methodOut.textContent = b.dataset.method ?? '';
+    if (turnOut) turnOut.textContent = b.dataset.turnaround ?? '';
+  }));
+  const live = document.querySelector('[data-live]');
+  const liveText = document.querySelector('[data-live-text]');
+  const on = () => { if (liveText) liveText.textContent = 'Last response: 3 min ago · Lagos'; };
+  const off = () => { if (liveText) liveText.textContent = 'Last response 3 min ago'; };
+  ['mouseenter', 'focus'].forEach((e) => live?.addEventListener(e, on));
+  ['mouseleave', 'blur'].forEach((e) => live?.addEventListener(e, off));
+</script>
