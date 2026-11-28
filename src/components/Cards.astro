@@ -1,0 +1,55 @@
+---
+/*
+ * One component for the three card types, so listings look the same everywhere.
+ * kind: 'insight' | 'report' | 'dataset'
+ */
+import type { CollectionEntry } from 'astro:content';
+import { formatDate, readingTime } from '../lib/utils';
+import Icon from './Icon.astro';
+
+type Props =
+  | { kind: 'insight'; entry: CollectionEntry<'insights'>; areaTitle?: string }
+  | { kind: 'report'; entry: CollectionEntry<'reports'>; areaTitle?: string }
+  | { kind: 'dataset'; entry: CollectionEntry<'datasets'>; areaTitle?: string };
+const p = Astro.props;
+---
+{p.kind === 'insight' && (
+  <article class="card">
+    {p.entry.data.image && (
+      <div class="card-media"><img src={p.entry.data.image} alt={p.entry.data.imageAlt} loading="lazy" /></div>
+    )}
+    <div class="card-body">
+      <p class="card-meta">{formatDate(p.entry.data.date)} · {readingTime(p.entry.body)}{p.entry.data.sample && <> · <span class="badge-sample">Sample</span></>}</p>
+      <h3 class="h3"><a class="card-link" href={`/insights/${p.entry.id}/`}>{p.entry.data.title}</a></h3>
+      <p class="muted" style="font-size: 0.92rem; flex: 1">{p.entry.data.summary}</p>
+      <p class="card-meta">{[p.areaTitle, ...p.entry.data.countries].filter(Boolean).join(' · ')}</p>
+    </div>
+  </article>
+)}
+{p.kind === 'report' && (
+  <article class="card">
+    {p.entry.data.cover && (
+      <div class="card-media"><img src={p.entry.data.cover} alt={p.entry.data.coverAlt} loading="lazy" /></div>
+    )}
+    <div class="card-body">
+      <p class="card-meta">Report · {formatDate(p.entry.data.date)}{p.entry.data.pages && ` · ${p.entry.data.pages} pages`}{p.entry.data.sample && <> · <span class="badge-sample">Sample</span></>}</p>
+      <h3 class="h3"><a class="card-link" href={`/reports/${p.entry.id}/`}>{p.entry.data.title}</a></h3>
+      <p class="muted" style="font-size: 0.92rem; flex: 1">{p.entry.data.summary}</p>
+      <p class="card-meta" style="display: flex; align-items: center; gap: 6px"><Icon name="download" size={14} /> PDF{p.areaTitle && ` · ${p.areaTitle}`}</p>
+    </div>
+  </article>
+)}
+{p.kind === 'dataset' && (
+  <article class="card">
+    <div class="card-body">
+      <p class="card-meta" style="display: flex; align-items: center; gap: 6px"><Icon name="database" size={14} /> Dataset · {p.entry.data.year} · {p.entry.data.access}{p.entry.data.sample && <> · <span class="badge-sample">Sample</span></>}</p>
+      <h3 class="h3"><a class="card-link" href={`/data/${p.entry.id}/`}>{p.entry.data.title}</a></h3>
+      <p class="muted" style="font-size: 0.92rem; flex: 1">{p.entry.data.summary}</p>
+      <dl class="spec" style="margin-top: 6px">
+        <dt>Sample</dt><dd>{p.entry.data.sampleSize}</dd>
+        <dt>Countries</dt><dd>{p.entry.data.countries.join(', ')}</dd>
+        <dt>Formats</dt><dd>{p.entry.data.formats.join(' · ')}</dd>
+      </dl>
+    </div>
+  </article>
+)}

@@ -1,0 +1,52 @@
+---
+/*
+ * One form component for all enquiry types. Submits to /api/contact, which
+ * emails the team (see README → "Forms").
+ */
+interface Option { value: string; label: string }
+interface Props {
+  type: 'commission' | 'data-request' | 'partner' | 'general';
+  selects?: { name: string; label: string; options: Option[]; selected?: string }[];
+  messageLabel?: string;
+  submitLabel?: string;
+}
+const { type, selects = [], messageLabel = 'How can we help?', submitLabel = 'Send' } = Astro.props;
+---
+<form class="form box" method="post" action="/api/contact" style="padding: clamp(20px, 3vw, 32px)">
+  <input type="hidden" name="formType" value={type} />
+  <label class="hp" aria-hidden="true">Leave empty <input type="text" name="company_website" tabindex="-1" autocomplete="off" /></label>
+  <div class="row">
+    <label class="field">Full name <input class="input" name="name" required autocomplete="name" /></label>
+    <label class="field">Email <input class="input" type="email" name="email" required autocomplete="email" /></label>
+  </div>
+  <div class="row">
+    <label class="field">Organisation <input class="input" name="organisation" autocomplete="organization" /></label>
+    <label class="field">Phone <span class="hint">(optional)</span><input class="input" type="tel" name="phone" autocomplete="tel" /></label>
+  </div>
+  {selects.length > 0 && (
+    <div class="row">
+      {selects.map((s) => (
+        <label class="field">{s.label}
+          <select class="select" name={s.name} data-preselect={s.name}>
+            {s.options.map((o) => <option value={o.value} selected={o.value === s.selected}>{o.label}</option>)}
+          </select>
+        </label>
+      ))}
+    </div>
+  )}
+  <label class="field">{messageLabel}<textarea class="textarea" name="message" required></textarea></label>
+  <label style="display: flex; gap: 10px; align-items: flex-start; font-size: 0.85rem">
+    <input type="checkbox" name="consent" required style="margin-top: 4px" />
+    <span>I agree that Afri Prime Poll may store these details to respond to my enquiry. See our <a href="/privacy/">privacy policy</a>.</span>
+  </label>
+  <div><button class="btn" type="submit">{submitLabel} <span aria-hidden="true">→</span></button></div>
+</form>
+<script>
+  // Pre-select options from the URL, e.g. /contact/commission/?area=media-audience-research
+  const params = new URLSearchParams(location.search);
+  document.querySelectorAll<HTMLSelectElement>('select[data-preselect]').forEach((s) => {
+    const key = s.dataset.preselect!;
+    const v = params.get(key);
+    if (v && [...s.options].some((o) => o.value === v)) s.value = v;
+  });
+</script>

@@ -1,0 +1,69 @@
+---
+/*
+ * Filter bar for listing pages. Items to filter must be wrapped in elements with
+ * class "filter-item" and data-area / data-countries / data-topics attributes
+ * (countries and topics separated by "|"). Reads ?area=, ?country=, ?topic= from the URL.
+ */
+interface Option { value: string; label: string }
+interface Props { areas: Option[]; countries: string[]; topics?: string[]; noun: string }
+const { areas, countries, topics = [], noun } = Astro.props;
+---
+<form class="filters" data-filters role="search" aria-label={`Filter ${noun}`}>
+  <label class="field">Research area
+    <select class="select" name="area">
+      <option value="">All areas</option>
+      {areas.map((a) => <option value={a.value}>{a.label}</option>)}
+    </select>
+  </label>
+  <label class="field">Country
+    <select class="select" name="country">
+      <option value="">All countries</option>
+      {countries.map((c) => <option value={c}>{c}</option>)}
+    </select>
+  </label>
+  {topics.length > 0 && (
+    <label class="field">Topic
+      <select class="select" name="topic">
+        <option value="">All topics</option>
+        {topics.map((t) => <option value={t}>{t}</option>)}
+      </select>
+    </label>
+  )}
+  <p class="muted count" aria-live="polite" data-count></p>
+</form>
+<p class="empty-state" data-empty hidden>No {noun} match these filters yet.</p>
+<style>
+  .count { font-size: 0.85rem; padding-bottom: 12px; min-width: 120px; }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-filters]');
+  if (form) {
+    const items = [...document.querySelectorAll<HTMLElement>('.filter-item')];
+    const count = form.querySelector('[data-count]');
+    const empty = document.querySelector<HTMLElement>('[data-empty]');
+    const params = new URLSearchParams(location.search);
+    for (const name of ['area', 'country', 'topic']) {
+      const el = form.elements.namedItem(name) as HTMLSelectElement | null;
+      if (el && params.get(name)) el.value = params.get(name)!;
+    }
+    const apply = () => {
+      const get = (n: string) => (form.elements.namedItem(n) as HTMLSelectElement | null)?.value ?? '';
+      const area = get('area'), country = get('country'), topic = get('topic');
+      let shown = 0;
+      for (const it of items) {
+        const ok = (!area || it.dataset.area === area)
+          && (!country || (it.dataset.countries ?? '').split('|').includes(country))
+          && (!topic || (it.dataset.topics ?? '').split('|').includes(topic));
+        it.hidden = !ok; if (ok) shown++;
+      }
+      if (count) count.textContent = `${shown} of ${items.length} shown`;
+      if (empty) empty.hidden = shown !== 0;
+      const q = new URLSearchParams();
+      if (area) q.set('area', area); if (country) q.set('country', country); if (topic) q.set('topic', topic);
+      history.replaceState(null, '', q.toString() ? `?${q}` : location.pathname);
+    };
+    form.addEventListener('change', apply);
+    form.addEventListener('submit', (e) => e.preventDefault());
+    apply();
+  }
+</script>
