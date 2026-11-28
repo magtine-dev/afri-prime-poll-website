@@ -3,15 +3,82 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../lib/site';
 ---
-<BaseLayout title="Privacy policy">
-  <PageHero title="Privacy policy" crumbs={[{ label: 'Privacy policy' }]} />
+<BaseLayout title="Privacy policy" description="How Afri Prime Poll collects, uses and protects personal data, and your rights under the Nigeria Data Protection Act 2023.">
+  <PageHero title="Privacy policy" intro="How we collect, use and protect personal data, and the rights you have over it." crumbs={[{ label: 'Privacy policy' }]} />
   <section class="section"><div class="container narrow prose">
-    <p><em>Placeholder — have this reviewed by a lawyer before launch.</em></p>
-    <h2>What we collect</h2>
-    <p>When you fill in a form on this site we collect the details you give us (such as your name, email and organisation) so we can respond.</p>
-    <h2>How we use it</h2>
-    <p>We use your details only to respond to your enquiry or send the newsletter you asked for. We do not sell your data.</p>
-    <h2>Your rights</h2>
-    <p>You can ask us to see, correct or delete your data at any time by emailing <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p class="muted" style="font-size: 0.9rem">Last updated: 28 November 2026</p>
+
+    <h2>1. Who we are</h2>
+    <p>{SITE.legalName} ("Afri Prime Poll", "we", "us") is a research and insights company based at {SITE.address}. We are the data controller for the personal data described in this policy. We process personal data in accordance with the Nigeria Data Protection Act 2023 (NDPA), the General Application and Implementation Directive (GAID) 2025 issued by the Nigeria Data Protection Commission, and the data protection laws of other countries where we work.</p>
+    <p>For any question about this policy or your personal data, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>, marking your message "Data protection".</p>
+
+    <h2>2. What this policy covers</h2>
+    <p>This policy covers personal data we collect through this website and when you contact us, subscribe to our newsletter, request data or work with us. People who take part in our surveys and interviews also receive a short privacy notice at the start of each interview, which explains how that particular study uses their information. Section 6 summarises how we handle research data.</p>
+
+    <h2>3. The personal data we collect</h2>
+    <ul>
+      <li><strong>Enquiries and requests:</strong> when you use a form on this site (commissioning a study, requesting data, proposing a partnership or a general enquiry), we collect your name, email address, organisation, phone number if you give it, and the details in your message.</li>
+      <li><strong>Newsletter:</strong> your email address.</li>
+      <li><strong>Job applications:</strong> the information in your CV and covering message.</li>
+      <li><strong>Technical data:</strong> when you visit the site, our hosting provider automatically records standard technical information such as your IP address, browser type and the pages requested, for security and to keep the site running.</li>
+    </ul>
+    <p>We do not use advertising or tracking cookies, and we do not run third-party analytics on this site. The site loads fonts from Google Fonts, which means your browser sends your IP address to Google when a page loads.</p>
+
+    <h2>4. How we use it and our lawful basis</h2>
+    <p>Under the NDPA we may only process personal data where we have a lawful basis. We use your data:</p>
+    <ul>
+      <li><strong>to respond to your enquiry, prepare a proposal or process a data request:</strong> because it is necessary to take steps at your request before entering into a contract, or for our legitimate interest in responding to people who contact us;</li>
+      <li><strong>to deliver contracted research:</strong> because it is necessary to perform our contract with you or your organisation;</li>
+      <li><strong>to send our newsletter:</strong> on the basis of your consent, which you can withdraw at any time using the unsubscribe link or by contacting us;</li>
+      <li><strong>to consider job applications:</strong> because it is necessary to take steps at your request before entering into an employment contract;</li>
+      <li><strong>to keep the site and our systems secure, and to keep business records:</strong> for our legitimate interests and to comply with our legal obligations, including tax and company law.</li>
+    </ul>
+    <p>We never sell personal data, and we never use it for purposes that are incompatible with the reason it was collected.</p>
+
+    <h2>5. Who we share it with</h2>
+    <p>We share personal data only with service providers who help us run our business, under written agreements that require them to protect it and use it only on our instructions. These include our website hosting provider (Vercel), the service that delivers our website emails (Resend), and our email and IT providers. We may also disclose personal data where the law requires it, for example to a court or regulator, or to protect our rights.</p>
+
+    <h2>6. Research participants</h2>
+    <p>When you take part in one of our studies, we use your answers only for research purposes. Your participation is voluntary and based on your informed consent, which you can withdraw at any time. Contact details and other identifying information are used only to manage fieldwork and quality checks, are kept separately from your answers, and are deleted or removed once quality control is complete. Results are reported only in anonymised and aggregated form, and we do not give clients your identity unless you have specifically agreed. Our full standards are set out in <a href="/about/ethics/">Ethics &amp; standards</a>.</p>
+    <p>Where a study involves sensitive personal data, such as health information, religious or political views or ethnic origin, we collect it only with your explicit consent and protect it with additional safeguards.</p>
+
+    <h2>7. Transfers outside Nigeria</h2>
+    <p>Some of our service providers store or process data outside Nigeria. When personal data is transferred abroad, we do so only as permitted by Part VIII of the NDPA and the GAID: to a country with an adequate level of protection, under appropriate contractual safeguards, or on another lawful basis allowed by the Act.</p>
+
+    <h2>8. How long we keep it</h2>
+    <ul>
+      <li><strong>Enquiries that do not lead to work:</strong> up to 2 years after our last contact.</li>
+      <li><strong>Client and contract records:</strong> for as long as the law requires us to keep business and financial records.</li>
+      <li><strong>Newsletter:</strong> until you unsubscribe.</li>
+      <li><strong>Job applications:</strong> up to 12 months after the recruitment ends, unless you are hired.</li>
+      <li><strong>Research identifiers:</strong> only until quality control is complete. Anonymised research data, which can no longer identify anyone, may be kept for longer.</li>
+    </ul>
+
+    <h2>9. How we protect it</h2>
+    <p>We use technical and organisational measures appropriate to the risk, including encryption of data in transit and on field devices, access controls, staff training and confidentiality agreements. If a personal data breach occurs that is likely to put your rights and freedoms at risk, we will notify the Nigeria Data Protection Commission within the time required by law and inform you without undue delay where the risk to you is high.</p>
+
+    <h2>10. Your rights</h2>
+    <p>Under the NDPA, you have the right to:</p>
+    <ul>
+      <li>be informed about how we use your personal data;</li>
+      <li>access the personal data we hold about you and receive a copy;</li>
+      <li>have inaccurate or incomplete data corrected;</li>
+      <li>have your data deleted where there is no good reason for us to keep it;</li>
+      <li>restrict or object to our processing, including for direct marketing;</li>
+      <li>receive your data in a commonly used format and have it sent to another organisation (data portability);</li>
+      <li>withdraw your consent at any time, without affecting processing that took place before;</li>
+      <li>not be subject to decisions based solely on automated processing that significantly affect you.</li>
+    </ul>
+    <p>To exercise any of these rights, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>. We may need to confirm your identity before acting on your request. We will respond without undue delay and within the time required by law, and there is no charge in most cases.</p>
+    <p>If you are not satisfied with how we have handled your personal data, you have the right to complain to the <a href="https://ndpc.gov.ng" rel="noopener">Nigeria Data Protection Commission</a>. We would appreciate the chance to resolve your concern first.</p>
+
+    <h2>11. Children</h2>
+    <p>This website is not directed at children under 18, and we do not knowingly collect their personal data through it. Where our research involves people under 18, we obtain the consent of a parent or legal guardian first, as the NDPA requires.</p>
+
+    <h2>12. Cookies</h2>
+    <p>This site does not use advertising, tracking or analytics cookies. A single, strictly necessary cookie is set only when an authorised editor signs in to the content dashboard, and it expires within minutes. Because we do not use non-essential cookies, we do not show a cookie consent banner.</p>
+
+    <h2>13. Changes to this policy</h2>
+    <p>We review this policy regularly and will post any changes on this page with a new "last updated" date. Where changes are significant, we will tell you directly if we have your contact details.</p>
   </div></section>
 </BaseLayout>

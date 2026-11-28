@@ -3,11 +3,59 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import { SITE } from '../lib/site';
 ---
-<BaseLayout title="Legal notice">
-  <PageHero title="Legal notice" crumbs={[{ label: 'Legal notice' }]} />
+<BaseLayout title="Legal notice" description="Company information and terms of use for the Afri Prime Poll website.">
+  <PageHero title="Legal notice" intro="Company information and the terms that apply when you use this website." crumbs={[{ label: 'Legal notice' }]} />
   <section class="section"><div class="container narrow prose">
-    <p><em>Placeholder — add company registration details before launch.</em></p>
-    <p>{SITE.legalName}<br />{SITE.address}<br />Registration number: [to be added]</p>
-    <p>Content on this site may be quoted with attribution to {SITE.name}. Datasets are subject to the terms given when access is granted.</p>
+    <p class="muted" style="font-size: 0.9rem">Last updated: 28 November 2026</p>
+
+    <h2>Company information</h2>
+    <p>This website is operated by {SITE.legalName}, a private limited company incorporated in the Federal Republic of Nigeria.</p>
+    <dl class="spec" style="font-size: 0.9rem">
+      <dt>Company</dt><dd>{SITE.legalName}</dd>
+      <dt>Office</dt><dd>{SITE.address}</dd>
+      <dt>Telephone</dt><dd><a href={SITE.phoneHref}>{SITE.phone}</a></dd>
+      <dt>Email</dt><dd><a href={`mailto:${SITE.email}`}>{SITE.email}</a></dd>
+    </dl>
+
+    <h2>Terms of use</h2>
+    <p>By using this website you agree to these terms. If you do not agree, please do not use the site.</p>
+
+    <h3>Use of our content</h3>
+    <p>All content on this website, including text, reports, charts, data and graphics, is owned by {SITE.legalName} or used under licence, and is protected by the Copyright Act 2022 of Nigeria and international copyright law. You may:</p>
+    <ul>
+      <li>read, download and print our public reports and insights for personal, educational, research, policy or journalistic use;</li>
+      <li>quote short extracts and individual figures, provided you credit "Afri Prime Poll" as the source and do not change their meaning.</li>
+    </ul>
+    <p>You may not republish whole reports, sell our content, remove copyright notices, or present our findings in a misleading way without our written permission. For permission requests, contact <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+
+    <h3>Citing our research</h3>
+    <p>When reporting our findings, please name Afri Prime Poll and, where possible, include the sample size, the fieldwork dates and a link to the original publication on this site. Please do not report results from small subgroups as if they were national figures.</p>
+
+    <h3>Datasets</h3>
+    <p>Datasets provided through this site are released under the terms set out when access is granted. Unless those terms say otherwise, you may use them for non-commercial research, policy and journalistic purposes; you must cite Afri Prime Poll as the source; and you must not attempt to identify any individual respondent or share the data with third parties.</p>
+
+    <h3>Trademarks</h3>
+    <p>The Afri Prime Poll name and logo are the property of {SITE.legalName} and may not be used without our written permission.</p>
+
+    <h3>Accuracy of information</h3>
+    <p>We take great care to make our research and website accurate. However, survey results are estimates subject to sampling error and other limitations, which we describe alongside each publication. The content of this website is provided for general information and does not constitute professional advice. You should not rely on it as the sole basis for any decision.</p>
+
+    <h3>Links to other websites</h3>
+    <p>This site may link to websites operated by others. We are not responsible for their content or privacy practices, and a link does not imply endorsement.</p>
+
+    <h3>Limitation of liability</h3>
+    <p>To the fullest extent permitted by law, {SITE.legalName} is not liable for any loss or damage arising from your use of this website or reliance on its content. Nothing in these terms limits any liability that cannot be limited under Nigerian law.</p>
+
+    <h3>Availability</h3>
+    <p>We aim to keep the site available at all times but cannot guarantee uninterrupted access, and we may change or withdraw content without notice.</p>
+
+    <h3>Governing law</h3>
+    <p>These terms are governed by the laws of the Federal Republic of Nigeria. Any dispute relating to this website will be subject to the jurisdiction of the courts of the Federal Capital Territory, Abuja.</p>
+
+    <h3>Changes to these terms</h3>
+    <p>We may update these terms from time to time. The version published on this page applies from its "last updated" date.</p>
+
+    <h2>Privacy</h2>
+    <p>How we handle personal data is explained in our <a href="/privacy/">privacy policy</a>.</p>
   </div></section>
 </BaseLayout>

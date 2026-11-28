@@ -1,20 +1,61 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import { SITE } from '../../lib/site';
 ---
 <BaseLayout title="Ethics & standards" description="How Afri Prime Poll protects respondents, their data and the independence of our findings.">
   <PageHero title="Ethics & standards" intro="How we protect the people we interview, their data, and the independence of our findings." crumbs={[{ label: 'About', href: '/about/' }, { label: 'Ethics & standards' }]} />
   <section class="section">
     <div class="container narrow prose">
-      <p><em>Sample text — replace with APP's official ethics statement, and name the professional codes and data-protection laws APP follows (for example, Nigeria's Data Protection Act).</em></p>
-      <h2>Informed consent</h2>
-      <p>Every respondent is told who we are, what the study is about and how their answers will be used, and can refuse or stop at any time.</p>
-      <h2>Privacy and data protection</h2>
-      <p>We never publish information that could identify an individual. Personal details are stored separately from survey answers and deleted when no longer needed.</p>
-      <h2>Independence</h2>
-      <p>Clients commission studies; they do not decide the findings. We publish our methods so anyone can judge the quality of our work.</p>
-      <h2>Protecting vulnerable respondents</h2>
-      <p>Studies involving children or vulnerable groups follow additional safeguarding procedures and ethical review.</p>
+      <p class="muted" style="font-size: 0.9rem">Last updated: 28 November 2026</p>
+
+      <h2>Our commitment</h2>
+      <p>Research is only valuable if people trust it: the respondents who give us their time, the clients who act on our findings, and the public who read them. Everyone who works for or with {SITE.legalName}, including staff, field interviewers, supervisors and subcontractors, must follow the standards on this page.</p>
+
+      <h2>The codes we follow</h2>
+      <p>We conduct our research in line with:</p>
+      <ul>
+        <li><strong>The ICC/ESOMAR International Code on Market, Opinion and Social Research and Data Analytics</strong> (2025 edition), the global benchmark for ethical research.</li>
+        <li><strong>The WAPOR Code of Professional Ethics and Practices</strong> of the World Association for Public Opinion Research, for our public opinion and election polling.</li>
+        <li><strong>The Nigeria Data Protection Act 2023</strong> and the Nigeria Data Protection Commission's General Application and Implementation Directive (GAID) 2025, together with the data protection laws of every other country where we carry out fieldwork.</li>
+      </ul>
+      <p>In line with the ICC/ESOMAR Code, all our research must be legal, honest, transparent and truthful; conducted with due care, so that every interaction is fair and respectful and avoids harm to the people taking part; clear about how personal data is collected and used, with that data fully protected; carried out in a way that never undermines public trust in research; and overseen by us from start to finish, whatever method or technology is used.</p>
+
+      <h2>Voluntary participation and informed consent</h2>
+      <p>Taking part in our research is always voluntary. Before an interview begins, our interviewers explain who we are, what the study is about, roughly how long it will take and how the answers will be used. Respondents can decline, skip any question or stop at any time without giving a reason and without any consequence. We record consent before we collect any personal data, and we never use deception to obtain participation.</p>
+
+      <h2>Confidentiality and anonymity</h2>
+      <p>We never publish or share information that could identify an individual respondent. Names, phone numbers and locations are used only to manage fieldwork and quality checks, are stored separately from survey answers, and are removed before data is analysed, reported or shared. Clients receive anonymised results; they do not receive respondents' identities unless a respondent has given specific, informed consent for this.</p>
+
+      <h2>Protecting personal data</h2>
+      <p>We process personal data lawfully, for specified purposes, and only as much as each study needs. Interviews are recorded on encrypted devices and transferred to access-controlled systems. Only staff who need the data for their work can see it. We keep identifiable data only for as long as is needed for quality control and then delete or anonymise it. If a personal data breach ever occurs, we notify the Nigeria Data Protection Commission and, where required, the people affected, as the law requires. Full details are in our <a href="/privacy/">privacy policy</a>.</p>
+
+      <h2>Children and vulnerable people</h2>
+      <p>We interview people under 18 only when a study genuinely requires it. In those cases we first obtain the consent of a parent or legal guardian, as well as the young person's own agreement, and an adult may be present during the interview. We take extra care with people who may be vulnerable because of illness, disability, displacement or their circumstances. Sensitive topics are handled by specially trained interviewers, and respondents are given information about support services where appropriate.</p>
+
+      <h2>Independence and integrity</h2>
+      <p>Clients commission our studies; they do not decide our findings. We report results as they are, including results a client may not welcome. We do not:</p>
+      <ul>
+        <li>conduct "push polls" or any persuasion, campaigning or fundraising disguised as research;</li>
+        <li>sell products or services to respondents, or use research contacts for marketing;</li>
+        <li>publish findings selectively or in a way that misrepresents what the data shows;</li>
+        <li>allow anyone to alter data or results after fieldwork.</li>
+      </ul>
+
+      <h2>Transparency</h2>
+      <p>Whenever we publish a result, or a client publishes a result from our work with our name on it, we make the essential details available: who commissioned the study, the population studied, the sample size, how the sample was drawn, the fieldwork dates, the interview mode, how the data was weighted, the exact question wording and the margin of error. Our general approach is set out in our <a href="/methodology/">methodology notes</a>. If a client publishes our findings in a misleading way, we will correct the record publicly.</p>
+
+      <h2>Quality assurance</h2>
+      <p>Every study goes through supervisor accompaniment, back-checks with a share of respondents, GPS and timestamp audits, and automated consistency checks before any result is released. Interviews that fail these checks are removed and replaced.</p>
+
+      <h2>Our interviewers</h2>
+      <p>Our field staff are trained in research ethics, consent, data protection and safeguarding before they go to the field. They carry identification, introduce themselves honestly, respect local customs and never pressure anyone to take part. We take their safety as seriously as respondents' welfare, and we do not send teams into areas where their safety cannot be reasonably assured.</p>
+
+      <h2>Technology and AI</h2>
+      <p>Where we use automated tools or artificial intelligence, for example to help code open-ended answers or check data quality, our researchers remain responsible for the results. A person reviews the outputs, and personal data is never shared with tools that do not meet our data protection standards.</p>
+
+      <h2>Raising a concern</h2>
+      <p>If you took part in one of our studies and want to check that an interviewer was genuine, withdraw your answers, or raise a concern about how you were treated, contact us at <a href={`mailto:${SITE.email}`}>{SITE.email}</a> or <a href={SITE.phoneHref}>{SITE.phone}</a>. We investigate every complaint and respond promptly. You also have the right to complain to the <a href="https://ndpc.gov.ng" rel="noopener">Nigeria Data Protection Commission</a> about how your personal data has been handled.</p>
     </div>
   </section>
 </BaseLayout>
