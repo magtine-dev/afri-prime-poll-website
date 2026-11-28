@@ -1,0 +1,72 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Icon from '../../components/Icon.astro';
+import Cards from '../../components/Cards.astro';
+import { formatDate, byDateDesc } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await getCollection('reports');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const area = await getEntry(d.researchArea);
+const dataset = d.dataset ? await getEntry(d.dataset) : undefined;
+const related = (await getCollection('insights')).filter((i) => i.data.researchArea.id === d.researchArea.id).sort(byDateDesc).slice(0, 3);
+---
+<BaseLayout title={d.title} description={d.summary} image={d.cover} type="article">
+  <PageHero title={d.title} intro={d.summary} kicker={area ? `Report · ${area.data.title}` : 'Report'} crumbs={[{ label: 'Reports', href: '/reports/' }, { label: 'Report' }]}>
+    {d.sample && <p style="margin-top: 12px"><span class="badge-sample">Sample content</span></p>}
+    <div style="margin-top: 26px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+      <a class="btn" href={d.pdf} download><Icon name="download" size={18} /> Download PDF{d.pages && ` (${d.pages} pages)`}</a>
+      <span class="card-meta">Published {formatDate(d.date)}</span>
+    </div>
+  </PageHero>
+
+  <section class="section">
+    <div class="container split" style="max-width: 1100px">
+      <div class="main">
+        {d.keyFindings.length > 0 && (
+          <div class="box box--surface" style="margin-bottom: 36px">
+            <h2 class="h3" style="margin-bottom: 14px">Key findings</h2>
+            <ol class="findings">{d.keyFindings.map((f) => <li>{f}</li>)}</ol>
+          </div>
+        )}
+        <div class="prose"><Content /></div>
+      </div>
+      <aside class="side" style="display: flex; flex-direction: column; gap: 20px">
+        {d.cover && <img src={d.cover} alt={d.coverAlt} style="border-radius: var(--radius); aspect-ratio: 4/3; object-fit: cover; width: 100%" />}
+        <div class="box">
+          <dl class="spec">
+            <dt>Published</dt><dd>{formatDate(d.date)}</dd>
+            {d.pages && <><dt>Length</dt><dd>{d.pages} pages</dd></>}
+            {d.countries.length > 0 && <><dt>Countries</dt><dd>{d.countries.join(', ')}</dd></>}
+            <dt>Format</dt><dd>PDF</dd>
+          </dl>
+        </div>
+        {dataset && (
+          <div class="box">
+            <h2 class="h3">Source dataset</h2>
+            <p style="margin-top: 8px"><a href={`/data/${dataset.id}/`}>{dataset.data.title}</a></p>
+          </div>
+        )}
+      </aside>
+    </div>
+  </section>
+
+  {related.length > 0 && (
+    <section class="section section--surface" aria-labelledby="rel-h">
+      <div class="container">
+        <h2 id="rel-h" class="h2">Related insights</h2>
+        <div class="grid" style="margin-top: 32px">{related.map((e) => <Cards kind="insight" entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .findings { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 10px; }
+  .findings li::marker { color: var(--ochre-text); font-weight: 700; }
+</style>

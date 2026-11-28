@@ -1,0 +1,30 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cards from '../../components/Cards.astro';
+import Filters from '../../components/Filters.astro';
+import { byDateDesc, unique } from '../../lib/utils';
+
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const areaTitle = Object.fromEntries(areas.map((a) => [a.id, a.data.title]));
+const all = (await getCollection('reports')).sort(byDateDesc);
+---
+<BaseLayout title="Reports" description="Long-form research reports from Afri Prime Poll, free to download as PDF.">
+  <PageHero title="Reports" intro="Our full publications, free to download as PDF. Each one includes its complete methodology." crumbs={[{ label: 'Reports' }]}>
+    <p style="margin-top: 18px; font-size: 0.9rem">Want shorter reads? <a href="/insights/">Browse insights →</a></p>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">All reports</h2>
+      <Filters noun="reports" areas={areas.map((a) => ({ value: a.id, label: a.data.title }))} countries={unique(all.flatMap((r) => r.data.countries))} topics={unique(all.flatMap((r) => r.data.topics))} />
+      <div class="grid" style="--min: 360px">
+        {all.map((e) => (
+          <div class="filter-item" data-area={e.data.researchArea.id} data-countries={e.data.countries.join('|')} data-topics={e.data.topics.join('|')} style="display: contents">
+            <Cards kind="report" entry={e} areaTitle={areaTitle[e.data.researchArea.id]} />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,82 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Cards from '../../components/Cards.astro';
+import { formatDate, readingTime, byDateDesc } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await getCollection('insights');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const area = await getEntry(d.researchArea);
+const dataset = d.dataset ? await getEntry(d.dataset) : undefined;
+const related = (await getCollection('insights'))
+  .filter((i) => i.id !== entry.id && (i.data.researchArea.id === d.researchArea.id || i.data.countries.some((c) => d.countries.includes(c))))
+  .sort(byDateDesc).slice(0, 3);
+const hasMethod = d.sampleSize || d.fieldwork || d.marginOfError || d.mode;
+---
+<BaseLayout title={d.title} description={d.summary} image={d.image} type="article">
+  <article>
+    <header class="art-head">
+      <div class="container narrow">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li><a href="/insights/">Insights</a></li><li aria-current="page">Article</li></ol></nav>
+        {area && <a class="kicker" href={`/research/${area.id}/`} style="text-decoration: none">{area.data.title}</a>}
+        <h1 class="h1" style="margin-top: 10px">{d.title}</h1>
+        {d.sample && <p style="margin-top: 12px"><span class="badge-sample">Sample content</span></p>}
+        <p class="lead" style="margin-top: 16px">{d.summary}</p>
+        <p class="card-meta" style="margin-top: 18px">{d.author} · <time datetime={d.date.toISOString()}>{formatDate(d.date)}</time> · {readingTime(entry.body)}</p>
+      </div>
+    </header>
+    {d.image && <div class="container" style="max-width: 1100px"><img class="art-img" src={d.image} alt={d.imageAlt} /></div>}
+
+    <div class="container split" style="max-width: 1100px; padding-block: 48px">
+      <div class="main prose"><Content /></div>
+      <aside class="side" style="display: flex; flex-direction: column; gap: 20px">
+        {hasMethod && (
+          <div class="box box--surface">
+            <h2 class="h3" style="margin-bottom: 12px">About this data</h2>
+            <dl class="spec">
+              {d.sampleSize && <><dt>Sample</dt><dd>{d.sampleSize}</dd></>}
+              {d.fieldwork && <><dt>Fieldwork</dt><dd>{d.fieldwork}</dd></>}
+              {d.mode && <><dt>Mode</dt><dd>{d.mode}</dd></>}
+              {d.marginOfError && <><dt>Margin</dt><dd>{d.marginOfError}</dd></>}
+            </dl>
+            <a href="/methodology/" style="display: inline-block; margin-top: 14px; font-size: 0.85rem">How we collect data →</a>
+          </div>
+        )}
+        {dataset && (
+          <div class="box">
+            <h2 class="h3">Source dataset</h2>
+            <p style="margin-top: 8px"><a href={`/data/${dataset.id}/`}>{dataset.data.title}</a></p>
+            <p class="muted" style="font-size: 0.85rem; margin-top: 4px">{dataset.data.access === 'Open' ? 'Open access' : 'Available on request'}</p>
+          </div>
+        )}
+        {(d.countries.length > 0 || d.topics.length > 0) && (
+          <div>
+            <h2 class="sr-only">Tags</h2>
+            <ul class="tags">
+              {d.countries.map((c) => <li><a class="tag" href={`/insights/?country=${encodeURIComponent(c)}`}>{c}</a></li>)}
+              {d.topics.map((t) => <li><a class="tag" href={`/insights/?topic=${encodeURIComponent(t)}`}>{t}</a></li>)}
+            </ul>
+          </div>
+        )}
+      </aside>
+    </div>
+  </article>
+
+  {related.length > 0 && (
+    <section class="section section--surface" aria-labelledby="rel-h">
+      <div class="container">
+        <h2 id="rel-h" class="h2">Related insights</h2>
+        <div class="grid" style="margin-top: 32px">{related.map((e) => <Cards kind="insight" entry={e} />)}</div>
+      </div>
+    </section>
+  )}
+</BaseLayout>
+<style>
+  .art-head { padding-block: clamp(40px, 6vw, 72px) 32px; }
+  .art-img { width: 100%; aspect-ratio: 16/8; object-fit: cover; border-radius: var(--radius); }
+</style>

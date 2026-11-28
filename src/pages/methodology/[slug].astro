@@ -1,0 +1,39 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+
+export async function getStaticPaths() {
+  const notes = (await getCollection('methodology')).sort((a, b) => a.data.order - b.data.order);
+  return notes.map((entry, i) => ({ params: { slug: entry.id }, props: { entry, prev: notes[i - 1], next: notes[i + 1], all: notes } }));
+}
+const { entry, prev, next, all } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={`${entry.data.title} — Methodology`} description={entry.data.summary}>
+  <PageHero title={entry.data.title} intro={entry.data.summary} kicker="Methodology" crumbs={[{ label: 'Methodology', href: '/methodology/' }, { label: entry.data.title }]} />
+  <section class="section">
+    <div class="container split" style="max-width: 1100px">
+      <div class="main">
+        <div class="prose"><Content /></div>
+        <nav class="pager" aria-label="Methodology steps">
+          {prev ? <a href={`/methodology/${prev.id}/`}>← {prev.data.title}</a> : <span></span>}
+          {next && <a href={`/methodology/${next.id}/`}>{next.data.title} →</a>}
+        </nav>
+      </div>
+      <aside class="side">
+        <nav class="box" aria-label="All methodology notes">
+          <h2 class="h3" style="margin-bottom: 10px">Methodology</h2>
+          <ol class="toc">
+            {all.map((n) => <li><a href={`/methodology/${n.id}/`} aria-current={n.id === entry.id ? 'page' : undefined}>{n.data.title}</a></li>)}
+          </ol>
+        </nav>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+<style>
+  .pager { margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--rule); display: flex; justify-content: space-between; gap: 16px; font-weight: 600; }
+  .toc { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 8px; font-size: 0.92rem; }
+  .toc a[aria-current='page'] { color: var(--ink); font-weight: 700; text-decoration: none; }
+</style>

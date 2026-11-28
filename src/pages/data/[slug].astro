@@ -1,0 +1,55 @@
+---
+import { getCollection, getEntry, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cards from '../../components/Cards.astro';
+import { byDateDesc } from '../../lib/utils';
+
+export async function getStaticPaths() {
+  const all = await getCollection('datasets');
+  return all.map((entry) => ({ params: { slug: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const d = entry.data;
+const area = await getEntry(d.researchArea);
+const usedIn = [
+  ...(await getCollection('reports')).filter((r) => r.data.dataset?.id === entry.id).map((e) => ({ kind: 'report' as const, e })),
+  ...(await getCollection('insights')).filter((i) => i.data.dataset?.id === entry.id).map((e) => ({ kind: 'insight' as const, e })),
+].sort((a, b) => byDateDesc(a.e, b.e));
+---
+<BaseLayout title={d.title} description={d.summary}>
+  <PageHero title={d.title} intro={d.summary} kicker={area ? `Dataset · ${area.data.title}` : 'Dataset'} crumbs={[{ label: 'Data', href: '/data/' }, { label: d.title }]}>
+    {d.sample && <p style="margin-top: 12px"><span class="badge-sample">Sample content</span></p>}
+    <a class="btn" href={`/contact/data-request/?dataset=${entry.id}`} style="margin-top: 24px">{d.access === 'Open' ? 'Get the data' : 'Request access'}</a>
+  </PageHero>
+  <section class="section">
+    <div class="container split" style="max-width: 1100px">
+      <div class="main prose"><Content /></div>
+      <aside class="side">
+        <div class="box box--surface">
+          <h2 class="h3" style="margin-bottom: 12px">Dataset details</h2>
+          <dl class="spec">
+            <dt>Year</dt><dd>{d.year}</dd>
+            <dt>Sample</dt><dd>{d.sampleSize}</dd>
+            <dt>Fieldwork</dt><dd>{d.fieldwork}</dd>
+            <dt>Mode</dt><dd>{d.mode}</dd>
+            <dt>Countries</dt><dd>{d.countries.join(', ')}</dd>
+            <dt>Formats</dt><dd>{d.formats.join(' · ')}</dd>
+            <dt>Access</dt><dd>{d.access}</dd>
+          </dl>
+        </div>
+      </aside>
+    </div>
+  </section>
+  {usedIn.length > 0 && (
+    <section class="section section--surface" aria-labelledby="used-h">
+      <div class="container">
+        <h2 id="used-h" class="h2">Published from this data</h2>
+        <div class="grid" style="margin-top: 32px">
+          {usedIn.map((u) => (u.kind === 'report' ? <Cards kind="report" entry={u.e} /> : <Cards kind="insight" entry={u.e} />))}
+        </div>
+      </div>
+    </section>
+  )}
+</BaseLayout>

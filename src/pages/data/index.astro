@@ -1,0 +1,33 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import Cards from '../../components/Cards.astro';
+import Filters from '../../components/Filters.astro';
+import { unique } from '../../lib/utils';
+
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const all = (await getCollection('datasets')).sort((a, b) => b.data.year - a.data.year);
+---
+<BaseLayout title="Data" description="Datasets from Afri Prime Poll's published studies, available for research and policy use.">
+  <PageHero title="Data" intro="Datasets from our published studies, with weights and full codebooks. Most are available on request for research and policy use." crumbs={[{ label: 'Data' }]}>
+    <a class="btn" href="/contact/data-request/" style="margin-top: 24px">Request a dataset</a>
+  </PageHero>
+  <section class="section">
+    <div class="container">
+      <h2 class="sr-only">All datasets</h2>
+      <Filters noun="datasets" areas={areas.map((a) => ({ value: a.id, label: a.data.title }))} countries={unique(all.flatMap((d) => d.data.countries))} />
+      <div class="grid">
+        {all.map((e) => (
+          <div class="filter-item" data-area={e.data.researchArea.id} data-countries={e.data.countries.join('|')} style="display: contents">
+            <Cards kind="dataset" entry={e} />
+          </div>
+        ))}
+      </div>
+      <div class="box box--surface" style="margin-top: 48px">
+        <h2 class="h3">How data access works</h2>
+        <p class="muted" style="margin-top: 8px; max-width: 70ch">Tell us who you are and how you plan to use the data. We review requests within 5 working days. Data is anonymised before release, and we ask users to cite Afri Prime Poll as the source.</p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
