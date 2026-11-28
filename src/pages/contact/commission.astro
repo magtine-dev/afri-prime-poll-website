@@ -6,7 +6,7 @@ import ContactForm from '../../components/ContactForm.astro';
 const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
 ---
 <BaseLayout title="Commission a study" description="Tell us about your research question and we will propose a design, sample and timeline.">
-  <PageHero title="Commission a study" intro="Tell us the question you need answered. Within 3 working days we will come back with a proposed design, sample plan, timeline and budget." crumbs={[{ label: 'Contact', href: '/contact/' }, { label: 'Commission a study' }]} />
+  <PageHero title="Commission a study" intro="Tell us the question you need answered. We will come back to you with a proposed design, sample plan, timeline and budget." crumbs={[{ label: 'Contact', href: '/contact/' }, { label: 'Commission a study' }]} />
   <section class="section"><div class="container narrow">
     <ContactForm type="commission" submitLabel="Request a proposal" messageLabel="What do you need to find out?" selects={[
       { name: 'area', label: 'Research area', options: [{ value: '', label: 'Choose an area' }, ...areas.map((a) => ({ value: a.id, label: a.data.title })), { value: 'not-sure', label: 'Not sure yet' }] },

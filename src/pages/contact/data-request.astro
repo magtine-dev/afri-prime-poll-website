@@ -6,7 +6,7 @@ import ContactForm from '../../components/ContactForm.astro';
 const datasets = (await getCollection('datasets')).sort((a, b) => b.data.year - a.data.year);
 ---
 <BaseLayout title="Request data" description="Request access to an Afri Prime Poll dataset.">
-  <PageHero title="Request a dataset" intro="Tell us who you are and how you plan to use the data. We review requests within 5 working days." crumbs={[{ label: 'Data', href: '/data/' }, { label: 'Request a dataset' }]} />
+  <PageHero title="Request a dataset" intro="Tell us who you are and how you plan to use the data. We review every request and will let you know the outcome." crumbs={[{ label: 'Data', href: '/data/' }, { label: 'Request a dataset' }]} />
   <section class="section"><div class="container narrow">
     <ContactForm type="data-request" submitLabel="Request access" messageLabel="How will you use the data?" selects={[
       { name: 'dataset', label: 'Dataset', options: [{ value: '', label: 'Choose a dataset' }, ...datasets.map((d) => ({ value: d.id, label: d.data.title }))] },
