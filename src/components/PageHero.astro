@@ -1,0 +1,22 @@
+---
+interface Crumb { label: string; href?: string }
+interface Props { title: string; intro?: string; crumbs?: Crumb[]; image?: string; imageAlt?: string; kicker?: string }
+const { title, intro, crumbs = [], image, imageAlt = '', kicker } = Astro.props;
+---
+<section class:list={['page-hero', image && 'page-hero--image']}>
+  {image && <img src={image} alt={imageAlt} />}
+  <div class="container">
+    {crumbs.length > 0 && (
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <ol>
+          <li><a href="/">Home</a></li>
+          {crumbs.map((c) => (c.href ? <li><a href={c.href}>{c.label}</a></li> : <li aria-current="page">{c.label}</li>))}
+        </ol>
+      </nav>
+    )}
+    {kicker && <p class="kicker" style={image ? 'color: var(--ochre)' : undefined}>{kicker}</p>}
+    <h1 class="h1" style="margin-top: 6px; max-width: 22ch">{title}</h1>
+    {intro && <p class="lead" style="margin-top: 16px">{intro}</p>}
+    <slot />
+  </div>
+</section>

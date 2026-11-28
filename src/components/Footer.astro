@@ -1,0 +1,66 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import { SITE } from '../lib/site';
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="cols">
+      <div>
+        <Logo size={32} dark />
+        <p class="tag">{SITE.tagline}</p>
+      </div>
+      <div>
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About us</a></li>
+          <li><a href="/about/team/">Our team</a></li>
+          <li><a href="/about/ethics/">Ethics &amp; standards</a></li>
+          <li><a href="/careers/">Careers</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Research areas</h2>
+        <ul>{areas.map((a) => <li><a href={`/research/${a.id}/`}>{a.data.title}</a></li>)}</ul>
+      </div>
+      <div>
+        <h2>Publications</h2>
+        <ul>
+          <li><a href="/insights/">Insights</a></li>
+          <li><a href="/reports/">Reports</a></li>
+          <li><a href="/data/">Data</a></li>
+          <li><a href="/methodology/">Methodology</a></li>
+          <li><a href="/insights/rss.xml">RSS feed</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li>{SITE.address}</li>
+          <li><a href={SITE.phoneHref}>{SITE.phone}</a></li>
+          <li><a href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+          <li>{SITE.hours}</li>
+        </ul>
+        <a class="btn" href="/contact/commission/">Commission a study</a>
+      </div>
+    </div>
+    <div class="bottom">
+      <span>© {year} {SITE.legalName}. All rights reserved.</span>
+      <span class="links"><a href="/privacy/">Privacy policy</a><a href="/legal/">Legal notice</a><a href="/sitemap-index.xml">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+<style>
+  .site-footer { background: var(--ink); color: var(--muted-on-dark); font-size: 0.875rem; padding-top: 56px; }
+  .cols { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr)); }
+  .tag { margin-top: 14px; line-height: 1.55; }
+  h2 { color: var(--paper); font-size: 0.95rem; margin-bottom: 12px; }
+  ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  a:not(.btn):not(.logo) { color: var(--muted-on-dark); text-decoration: none; }
+  a:not(.btn):not(.logo):hover { color: var(--ochre); }
+  .btn { margin-top: 16px; font-size: 0.9rem; }
+  .bottom { margin-top: 44px; padding-block: 18px 24px; border-top: 1px solid var(--rule-dark); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; font-size: 0.8rem; }
+  .links { display: flex; flex-wrap: wrap; gap: 18px; }
+</style>

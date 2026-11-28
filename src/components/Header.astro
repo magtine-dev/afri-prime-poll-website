@@ -1,0 +1,92 @@
+---
+import { getCollection } from 'astro:content';
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { NAV, SITE } from '../lib/site';
+
+const path = Astro.url.pathname;
+const areas = (await getCollection('researchAreas')).sort((a, b) => a.data.order - b.data.order);
+const isActive = (href: string) => path === href || path.startsWith(href);
+---
+<div class="topbar">
+  <div class="container topbar-inner">
+    <span class="tb-item"><span class="dot" aria-hidden="true"></span>Listening to Africa</span>
+    <span class="tb-item">2.3M+ voices heard</span>
+    <a class="tb-item" href="/methodology/">Methodology published with every study</a>
+    <span class="tb-item">Need a study? <a href={SITE.phoneHref}>{SITE.phone}</a></span>
+  </div>
+</div>
+<header class="site-header">
+  <div class="container header-inner">
+    <Logo />
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <span class="sr-only">Menu</span>
+      <span class="i-open"><Icon name="menu" size={24} /></span>
+      <span class="i-close"><Icon name="close" size={24} /></span>
+    </button>
+    <nav id="site-nav" class="nav" aria-label="Main">
+      <ul>
+        {NAV.map((item) =>
+          item.href === '/research/' ? (
+            <li class="has-sub">
+              <a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>
+              <ul class="sub">
+                <li><a href="/research/">All research areas</a></li>
+                {areas.map((a) => <li><a href={`/research/${a.id}/`}>{a.data.title}</a></li>)}
+              </ul>
+            </li>
+          ) : (
+            <li><a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a></li>
+          )
+        )}
+      </ul>
+      <a class="btn nav-cta" href="/contact/commission/">Commission research <span aria-hidden="true">→</span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .topbar { background: var(--ink); color: #e7e6e2; font-size: 0.8rem; }
+  .topbar-inner { display: flex; flex-wrap: wrap; gap: 6px 28px; justify-content: space-between; padding-block: 9px; }
+  .topbar a { color: var(--ochre); }
+  .tb-item { display: inline-flex; align-items: center; gap: 8px; color: inherit; text-decoration: none; }
+  a.tb-item:hover { color: var(--ochre); }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--pulse); }
+  .site-header { background: var(--white); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 50; }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-block: 14px; }
+  .nav { display: flex; align-items: center; gap: 28px; }
+  .nav > ul { display: flex; gap: 24px; list-style: none; margin: 0; padding: 0; }
+  .nav a { color: var(--ink); text-decoration: none; font-weight: 500; font-size: 0.95rem; }
+  .nav > ul > li > a { display: inline-block; padding: 8px 0; border-bottom: 2px solid transparent; }
+  .nav > ul > li > a:hover { color: var(--ochre-text); }
+  .nav > ul > li > a[aria-current='page'] { color: var(--ochre-text); border-bottom-color: var(--ochre); }
+  .nav-cta { font-size: 0.9rem; min-height: 44px; color: var(--ink) !important; }
+  .has-sub { position: relative; }
+  .sub { position: absolute; top: 100%; left: -16px; min-width: 260px; list-style: none; margin: 0; padding: 8px; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; box-shadow: 0 12px 30px rgba(13,14,22,.1); display: none; }
+  .sub a { display: block; padding: 10px 12px; border-radius: 6px; }
+  .sub a:hover { background: var(--surface); }
+  .has-sub:hover .sub, .has-sub:focus-within .sub { display: block; }
+  .menu-toggle { display: none; width: 44px; height: 44px; border: 0; background: transparent; color: var(--ink); cursor: pointer; align-items: center; justify-content: center; }
+  .i-close { display: none; }
+  @media (max-width: 1080px) {
+    .menu-toggle { display: inline-flex; }
+    .nav { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--white); border-bottom: 1px solid var(--rule); padding: 12px var(--pad) 24px; flex-direction: column; align-items: stretch; gap: 12px; max-height: calc(100vh - 80px); overflow-y: auto; }
+    .nav.open { display: flex; }
+    .nav > ul { flex-direction: column; gap: 0; }
+    .nav > ul > li > a { display: block; padding: 12px 0; border-bottom: 1px solid var(--rule); }
+    .sub { position: static; display: block; border: 0; box-shadow: none; padding: 0 0 8px 12px; min-width: 0; }
+    .sub a { padding: 8px 0; font-size: 0.9rem; color: var(--muted); }
+    .menu-toggle[aria-expanded='true'] .i-open { display: none; }
+    .menu-toggle[aria-expanded='true'] .i-close { display: inline; }
+  }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.getElementById('site-nav');
+  btn?.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.setAttribute('aria-expanded', String(open));
+    nav?.classList.toggle('open', open);
+  });
+</script>
