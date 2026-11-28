@@ -14,10 +14,10 @@ const reports = (await getCollection('reports')).sort(byDateDesc).slice(0, 2);
 const accent = { ochre: 'var(--ochre)', growth: 'var(--growth)', pulse: 'var(--pulse)' };
 
 const studyTypes = [
-  { label: 'Poll', method: 'CAPI · CATI · online', turnaround: '4–6 weeks' },
-  { label: 'Survey', method: 'Household · consumer', turnaround: '8–12 weeks' },
-  { label: 'Media', method: 'Diaries · recall · panels', turnaround: '6–8 weeks' },
-  { label: 'Data', method: 'Weighting · MRP · models', turnaround: '3–5 weeks' },
+  { label: 'Poll', method: 'CAPI · CATI · online', bestFor: 'Public opinion, elections, policy' },
+  { label: 'Survey', method: 'Household · consumer', bestFor: 'Baselines, evaluations, markets' },
+  { label: 'Media', method: 'Diaries · recall · panels', bestFor: 'Reach, audiences, trust' },
+  { label: 'Data', method: 'Weighting · MRP · models', bestFor: 'Estimates, segments, forecasts' },
 ];
 const pillars = [
   { title: 'Full transparency', text: 'Sample, method and margin of error published with every result.', icon: 'eye' },
@@ -49,22 +49,18 @@ const ways = [
           <a class="btn" href="/research/">Explore our research</a>
           <a class="btn btn--light" href="/contact/commission/">Commission a study</a>
         </div>
-        <a class="live" href="/insights/" data-live>
-          <span class="pulse-dot" aria-hidden="true"></span>
-          <span><strong>Live fieldwork</strong><br /><span class="mono" style="color: var(--muted-on-dark)" data-live-text>Last response 3 min ago</span></span>
-        </a>
       </div>
       <div class="quote-card">
         <h2 style="font-family: var(--serif); font-weight: 600; font-size: 1.35rem; line-height: 1.25">Every decision deserves good data</h2>
         <p class="muted" style="margin-top: 8px; font-size: 0.875rem">Pick a study type to see what we deliver.</p>
         <div role="group" aria-label="Study type" class="types">
           {studyTypes.map((t, i) => (
-            <button type="button" class:list={['type-btn', i === 0 && 'on']} aria-pressed={i === 0 ? 'true' : 'false'} data-method={t.method} data-turnaround={t.turnaround}>{t.label}</button>
+            <button type="button" class:list={['type-btn', i === 0 && 'on']} aria-pressed={i === 0 ? 'true' : 'false'} data-method={t.method} data-best={t.bestFor}>{t.label}</button>
           ))}
         </div>
         <dl class="spec box--surface" style="margin-top: 16px; padding: 12px; border-radius: 6px">
           <dt>Method</dt><dd data-method-out>{studyTypes[0].method}</dd>
-          <dt>Turnaround</dt><dd data-turn-out>{studyTypes[0].turnaround}</dd>
+          <dt>Best for</dt><dd data-best-out>{studyTypes[0].bestFor}</dd>
         </dl>
         <a class="btn" href="/contact/commission/" style="margin-top: 16px; width: 100%">Get a quote <span aria-hidden="true">→</span></a>
         <p class="muted" style="margin-top: 12px; display: flex; gap: 6px; align-items: center; justify-content: center; font-size: 0.75rem"><Icon name="lock" size={12} />Confidential by default</p>
@@ -198,8 +194,6 @@ const ways = [
   .pill-label span { width: 6px; height: 6px; border-radius: 50%; background: var(--ochre); }
   .hero-lead { margin-top: 22px; max-width: 48ch; font-size: 1.1rem; color: #d6d5d1; }
   .hero-actions { margin-top: 32px; display: flex; flex-wrap: wrap; gap: 12px; }
-  .live { margin-top: 36px; display: inline-flex; align-items: center; gap: 14px; min-height: 44px; color: var(--paper); text-decoration: none; font-size: 0.9rem; line-height: 1.4; }
-  .live strong { font-weight: 600; }
   .quote-card { flex: 0 1 320px; min-width: 260px; background: var(--white); color: var(--ink); border-radius: 10px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,.25); }
   .types { margin-top: 16px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .type-btn { min-height: 44px; border-radius: 6px; font: 600 0.875rem var(--sans); background: var(--paper); border: 1px solid rgba(13,14,22,.2); color: var(--ink); cursor: pointer; }
@@ -230,17 +224,11 @@ const ways = [
 <script>
   const buttons = document.querySelectorAll<HTMLButtonElement>('.type-btn');
   const methodOut = document.querySelector('[data-method-out]');
-  const turnOut = document.querySelector('[data-turn-out]');
+  const bestOut = document.querySelector('[data-best-out]');
   buttons.forEach((b) => b.addEventListener('click', () => {
     buttons.forEach((x) => { x.classList.remove('on'); x.setAttribute('aria-pressed', 'false'); });
     b.classList.add('on'); b.setAttribute('aria-pressed', 'true');
     if (methodOut) methodOut.textContent = b.dataset.method ?? '';
-    if (turnOut) turnOut.textContent = b.dataset.turnaround ?? '';
+    if (bestOut) bestOut.textContent = b.dataset.best ?? '';
   }));
-  const live = document.querySelector('[data-live]');
-  const liveText = document.querySelector('[data-live-text]');
-  const on = () => { if (liveText) liveText.textContent = 'Last response: 3 min ago · Lagos'; };
-  const off = () => { if (liveText) liveText.textContent = 'Last response 3 min ago'; };
-  ['mouseenter', 'focus'].forEach((e) => live?.addEventListener(e, on));
-  ['mouseleave', 'blur'].forEach((e) => live?.addEventListener(e, off));
 </script>
